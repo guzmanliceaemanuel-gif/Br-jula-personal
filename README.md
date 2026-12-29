@@ -1,3 +1,4 @@
+
 name: Build
 on: [push, workflow_dispatch]
 jobs:
@@ -190,7 +191,7 @@ jobs:
                               var key = ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(name));
                               var holder = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(key);
                               if (holder.isEmpty()) { player.sendSystemMessage(Component.literal("No existe: " + name)); return; }
-                              found = level.getChunkSource().getGenerator().findNearestMapStructure(level, holder.get(), player.blockPosition(), 10000, false);
+                              var set = net.minecraft.core.HolderSet.direct(holder.get());var result = level.getChunkSource().getGenerator().findNearestMapStructure(level, set, player.blockPosition(), 10000, false); if (result != null) found = result.getFirst();
                           }
                           if (found == null) { player.sendSystemMessage(Component.literal("No se encontro: " + name)); return; }
                           int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, found.getX(), found.getZ());
